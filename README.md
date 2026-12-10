@@ -1,5 +1,5 @@
-# Rita Vyas – QA Engineer Portfolio
+# Rita Vyas – Portfolio
 
-Personal portfolio website of Rita Vyas, QA Engineer (Manual Testing).
+Full Stack Developer (Web, App & AI) and QA Engineer: Next.js, React, React Native, Supabase, AI APIs | Manual, API and mobile testing.
 
 Open `index.html` in a browser, or host it with GitHub Pages.
