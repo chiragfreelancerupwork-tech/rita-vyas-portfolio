@@ -12,12 +12,12 @@
 /* VOICE  confident, friendly, work-ready: a developer who tests her own work
    IDEA   a passing test run: skills are green checks, jobs are release notes
    PICTURE the hero's test-run panel, checks turning green one by one
-   COLOUR deep green ground, white, lime-white, coral for the one accent
+   COLOUR near-black ground, white, bright lime as the one accent
    LAYOUT hero split (intro | test run), figure row, cards, changelog, green contact band */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0d1412);--ink:light-dark(#0f1f1b,#eef5f1);--mute:light-dark(#4d5d58,#a8b8b2);
-  --rule:light-dark(#dfe7e4,#22302c);--panel:light-dark(#f3f7f5,#131d1a);
-  --green:#00463c;--green2:#0b5a4e;--lime:#e6f5c8;--pass:#7ee0a1;--coral:#ff6f59}
+  --bg:light-dark(#ffffff,#0e100f);--ink:light-dark(#0f1f1b,#eef5f1);--mute:light-dark(#4d5d58,#a8b8b2);
+  --rule:light-dark(#e3e5df,#262a26);--panel:light-dark(#f4f5f1,#141614);
+  --green:#0c0e0d;--green2:#3f6212;--lime:#e4f9a8;--pass:#c6f432;--coral:#c6f432;--acc-ink:light-dark(#4d7c0f,#c6f432)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -28,7 +28,7 @@ h2{font-size:clamp(30px,4vw,44px);font-weight:800}
 h3{font-size:19px;font-weight:700}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
-.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--coral);margin-bottom:10px;display:block}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--acc-ink);margin-bottom:10px;display:block}
 .lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -50,20 +50,20 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .hero{background:var(--green);color:#fff;padding-top:clamp(48px,7vw,90px)}
 .hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .open{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
-.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px rgba(126,224,161,.25)}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pass);box-shadow:0 0 0 4px rgba(198,244,50,.25)}
 .hero h1{font-size:clamp(52px,8vw,96px);font-weight:800;margin-top:20px;letter-spacing:-.035em}
 .hero .role{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;color:var(--lime);margin-top:10px}
 .hero .lede{color:rgba(255,255,255,.8)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;transition:.2s}
-.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
-.btn.main:hover{background:#ff5a41;border-color:#ff5a41}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#0c0e0d}
+.btn.main:hover{background:#d6ff4d;border-color:#d6ff4d}
 .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 .btn.ghost:hover{border-color:#fff}
 .btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .mail{margin-top:16px;font-size:15px;color:rgba(255,255,255,.7)}
 /* test run panel */
-.run{background:#04302a;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;font-family:"JetBrains Mono",monospace}
+.run{background:#161a18;border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);overflow:hidden;font-family:"JetBrains Mono",monospace}
 .run header{display:flex;align-items:center;gap:7px;padding:14px 18px;background:rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.6)}
 .run header span{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.2)}
 .run header span:first-child{background:var(--coral)}
@@ -73,10 +73,10 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .run li:last-child{border-bottom:0}
 .run li:nth-child(1){animation-delay:.3s}.run li:nth-child(2){animation-delay:.75s}.run li:nth-child(3){animation-delay:1.2s}.run li:nth-child(4){animation-delay:1.65s}
 .run .ok{width:26px;height:26px;border-radius:50%;background:var(--pass);display:grid;place-items:center}
-.run .ok svg{width:14px;height:14px;stroke:#04302a;stroke-width:3;fill:none}
+.run .ok svg{width:14px;height:14px;stroke:#0c0e0d;stroke-width:3;fill:none}
 .run b{display:block;font-family:Inter;font-weight:600;font-size:16px;color:#fff}
 .run small{display:block;font-size:12.5px;color:rgba(255,255,255,.6);margin-top:2px}
-.run footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:rgba(126,224,161,.1);border-top:1px solid rgba(126,224,161,.25);font-size:13px;color:var(--pass);opacity:0;animation:in .45s ease 2.1s forwards}
+.run footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:rgba(198,244,50,.08);border-top:1px solid rgba(198,244,50,.25);font-size:13px;color:var(--pass);opacity:0;animation:in .45s ease 2.1s forwards}
 @keyframes in{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.run li,.run footer{opacity:1;transform:none}}
 /* figures */
@@ -153,10 +153,10 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .grp span{color:var(--mute);font-size:15px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:26px;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,70,60,.45)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
 .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--green);margin-bottom:16px}
-.card.t .ic{background:var(--coral)}
-.card .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card.t .ic{background:var(--coral)}.card.t .ic svg{stroke:#0c0e0d}
+.card .ic svg{width:22px;height:22px;stroke:var(--pass);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card p{color:var(--mute);font-size:15px;margin-top:8px}
 @media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -209,17 +209,17 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .log{margin-top:32px;border-left:2px solid var(--rule);margin-left:8px}
 .rel{position:relative;padding:0 0 44px 34px}
 .rel:last-child{padding-bottom:0}
-.rel::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
-.rel.now::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 5px rgba(255,111,89,.2)}
-.rel .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:3px 10px;border-radius:6px;background:var(--green);color:#fff;margin-right:10px}
-.rel.now .tag{background:var(--coral)}
+.rel::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.rel.now::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 5px rgba(198,244,50,.3)}
+.rel .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:3px 10px;border-radius:6px;background:var(--ink);color:var(--bg);margin-right:10px}
+.rel.now .tag{background:var(--coral);color:#0c0e0d}
 .rel .date{font-size:14px;color:var(--mute);white-space:nowrap}
 .rel h3{font-size:22px;margin:10px 0 2px}
 .rel .co{font-weight:600;color:light-dark(var(--green2),var(--pass));margin-bottom:12px}
 .rel ul{padding-left:20px;color:var(--mute)}
 .rel li{margin:5px 0}
 .rel ul ul{list-style:circle;margin-top:4px}
-.rel h4{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:500;color:var(--coral);margin:16px 0 4px}
+.rel h4{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:500;color:var(--acc-ink);margin:16px 0 4px}
 </style>
 <section class="band alt" id="experience"><div class="wrap">
   <span class="kicker">// changelog</span>
@@ -303,10 +303,10 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .edu div:first-child{padding-top:0}
 .edu div:last-child{border-bottom:0}
 .edu small{display:block;color:var(--mute);font-size:14.5px;margin-top:3px}
-.award{background:var(--coral);color:#fff;border-radius:18px;padding:30px;position:relative;overflow:hidden}
-.award::after{content:"★";position:absolute;right:-6px;bottom:-34px;font-size:150px;line-height:1;color:rgba(255,255,255,.16)}
+.award{background:var(--coral);color:#0c0e0d;border-radius:18px;padding:30px;position:relative;overflow:hidden}
+.award::after{content:"★";position:absolute;right:-6px;bottom:-34px;font-size:150px;line-height:1;color:rgba(0,0,0,.1)}
 .award small{font-family:"JetBrains Mono",monospace;font-size:12.5px;opacity:.85}
-.award h3{font-size:28px;margin:10px 0 8px;color:#fff}
+.award h3{font-size:28px;margin:10px 0 8px;color:#0c0e0d}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="education"><div class="wrap">
@@ -333,7 +333,7 @@ nav a:hover,nav a:focus-visible{color:#fff}
 .contact .lede{color:rgba(255,255,255,.8);margin:14px auto 0}
 .contact .cta{justify-content:center}
 .contact .info{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:rgba(255,255,255,.75)}
-footer.foot{background:#03302a;color:rgba(255,255,255,.6);text-align:center;font-size:14px;padding:22px 18px}
+footer.foot{background:#050606;color:rgba(255,255,255,.6);text-align:center;font-size:14px;padding:22px 18px}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
   <span class="kicker">// contact</span>
